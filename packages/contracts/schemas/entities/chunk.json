@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/entities/chunk.json",
+  "title": "Chunk",
+  "description": "Structure-aware chunk of a source version. Offsets resolve against one immutable source version. Per architecture section 7.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "workspace_id",
+    "source_version_id",
+    "text_hash",
+    "chunker_version",
+    "revision"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^chk_[a-zA-Z0-9]{16,}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_[a-zA-Z0-9]{16,}$"
+    },
+    "source_version_id": {
+      "type": "string",
+      "pattern": "^sv_[a-zA-Z0-9]{16,}$"
+    },
+    "page": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "section": {
+      "type": ["string", "null"]
+    },
+    "start_offset": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end_offset": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "text_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "language": {
+      "type": ["string", "null"],
+      "description": "ISO 639-1 language code."
+    },
+    "extraction_confidence": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "chunker_version": {
+      "type": "string"
+    },
+    "embedding": {
+      "type": ["array", "null"],
+      "description": "Vector embedding for semantic search. May be null if not yet embedded.",
+      "items": { "type": "number" }
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

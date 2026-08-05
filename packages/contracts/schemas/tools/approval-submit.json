@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/tools/approval-submit.json",
+  "title": "approval_submit",
+  "description": "Approve/reject a diff hash or provide validated workflow input. Risk tier R2-R3. Per architecture section 6.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "approval_id", "decision", "idempotency_key"],
+  "properties": {
+    "workspace_id": { "type": "string", "minLength": 10 },
+    "approval_id": { "type": "string", "minLength": 10 },
+    "decision": { "type": "string", "enum": ["approved", "rejected"] },
+    "diff_hash": {
+      "type": ["string", "null"],
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "description": "Must match the approval's diff_hash."
+    },
+    "reason": { "type": ["string", "null"], "maxLength": 500 },
+    "input": {
+      "type": ["object", "null"],
+      "description": "Validated workflow input if the approval is an INPUT_REQUIRED type."
+    },
+    "idempotency_key": { "type": "string", "minLength": 1 }
+  }
+}

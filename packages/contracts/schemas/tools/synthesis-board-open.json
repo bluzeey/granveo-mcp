@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/tools/synthesis-board-open.json",
+  "title": "synthesis_board_open",
+  "description": "Render sections, claims, citations, and unresolved conflicts. Risk tier R0, UI/read. Per architecture section 6.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "synthesis_id"],
+  "properties": {
+    "workspace_id": { "type": "string", "minLength": 10 },
+    "synthesis_id": { "type": "string", "minLength": 10 }
+  }
+}

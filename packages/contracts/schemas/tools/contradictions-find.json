@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/tools/contradictions-find.json",
+  "title": "contradictions_find",
+  "description": "Analyze a bounded set of claims and return conflict clusters. Risk tier R1. Per architecture section 6.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id"],
+  "properties": {
+    "workspace_id": { "type": "string", "minLength": 10 },
+    "claim_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 100,
+      "description": "If omitted, scan all claims in the workspace (bounded by max_claims)."
+    },
+    "entity_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 50
+    },
+    "max_claims": { "type": "integer", "minimum": 1, "maximum": 500, "default": 100 }
+  }
+}

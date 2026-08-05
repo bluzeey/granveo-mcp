@@ -1,0 +1,46 @@
+[project]
+name = "granveo-core"
+version = "0.1.0"
+description = "Granveo core domain API - Django backend with canonical models"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.1",
+    "djangorestframework>=3.15",
+    "django-cors-headers>=4.6",
+    "psycopg[binary]>=3.2",
+    "redis>=5.2",
+    "pgvector>=0.3",
+    "granveo-contracts",
+    "granveo-policy",
+    "granveo-provenance",
+    "granveo-observability",
+    "pyjwt>=2.10",
+    "cryptography>=44.0",
+    "openai>=1.60",
+]
+
+[tool.uv.sources]
+granveo-contracts = { workspace = true }
+granveo-policy = { workspace = true }
+granveo-provenance = { workspace = true }
+granveo-observability = { workspace = true }
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-django>=4.9",
+    "pytest-asyncio>=0.24",
+    "factory-boy>=3.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["granveo_core"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "granveo_core.settings.test"
+python_files = ["test_*.py"]
+asyncio_mode = "auto"

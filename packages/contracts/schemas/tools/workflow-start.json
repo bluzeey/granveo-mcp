@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/tools/workflow-start.json",
+  "title": "workflow_start",
+  "description": "Start an allowlisted workflow definition with explicit budget and policy. Risk tier R2-R4. Per architecture section 6.1 and 9.2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "workflow_definition", "idempotency_key"],
+  "properties": {
+    "workspace_id": { "type": "string", "minLength": 10 },
+    "workflow_definition": {
+      "type": "string",
+      "enum": ["conversation_to_graph", "research_synthesis", "source_monitoring"]
+    },
+    "input": {
+      "type": "object",
+      "description": "Workflow-specific input parameters."
+    },
+    "policy_profile": {
+      "type": "string",
+      "enum": ["read_only_research", "standard_write", "enterprise_regulated"],
+      "default": "standard_write"
+    },
+    "budget": {
+      "$ref": "https://granveo.com/schemas/workflows/budget.json"
+    },
+    "idempotency_key": { "type": "string", "minLength": 1 }
+  }
+}

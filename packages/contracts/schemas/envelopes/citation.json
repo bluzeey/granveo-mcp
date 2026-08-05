@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/envelopes/citation.json",
+  "title": "Citation",
+  "description": "Evidence citation binding a result to an immutable source version and evidence span. Per architecture section 8.3.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["evidence_id", "source_version_id", "resource_uri"],
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^ev_[a-zA-Z0-9]{16,}$"
+    },
+    "source_version_id": {
+      "type": "string",
+      "pattern": "^sv_[a-zA-Z0-9]{16,}$"
+    },
+    "resource_uri": {
+      "type": "string",
+      "format": "uri",
+      "description": "HTTPS URI resolvable in a browser."
+    },
+    "claim_id": {
+      "type": ["string", "null"],
+      "pattern": "^cl_[a-zA-Z0-9]{16,}$"
+    },
+    "page": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "section": {
+      "type": ["string", "null"]
+    },
+    "start_offset": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "end_offset": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "quote_hash": {
+      "type": ["string", "null"],
+      "description": "SHA-256 hash of the exact quoted text.",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "stance": {
+      "type": ["string", "null"],
+      "enum": ["supports", "contradicts", "qualifies", "supersedes", "null"],
+      "description": "Relationship of this evidence to the linked claim."
+    },
+    "source_title": {
+      "type": ["string", "null"]
+    },
+    "source_author": {
+      "type": ["string", "null"]
+    },
+    "capture_date": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "original_url": {
+      "type": ["string", "null"],
+      "format": "uri"
+    },
+    "extraction_warning": {
+      "type": ["string", "null"]
+    }
+  }
+}

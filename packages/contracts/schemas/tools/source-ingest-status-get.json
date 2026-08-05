@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/tools/source-ingest-status-get.json",
+  "title": "source_ingest_status_get",
+  "description": "Read extraction/indexing progress and warnings. Risk tier R0. Per architecture section 6.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "source_version_id"],
+  "properties": {
+    "workspace_id": { "type": "string", "minLength": 10 },
+    "source_version_id": { "type": "string", "minLength": 10 }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/workflows/state-transitions.json",
+  "title": "WorkflowStateTransitions",
+  "description": "Allowed state machine transitions for workflow runs. Per architecture section 9 and Appendix A.5.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "PENDING": {
+      "type": "array",
+      "items": { "type": "string" },
+      "const": ["RUNNING", "CANCELLED", "FAILED"]
+    },
+    "RUNNING": {
+      "type": "array",
+      "items": { "type": "string" },
+      "const": [
+        "APPROVAL_REQUIRED",
+        "INPUT_REQUIRED",
+        "CHECKPOINTED",
+        "COMPLETED",
+        "CANCEL_REQUESTED",
+        "BUDGET_EXCEEDED",
+        "FAILED"
+      ]
+    },
+    "APPROVAL_REQUIRED": {
+      "type": "array",
+      "items": { "type": "string" },
+      "const": ["RUNNING", "CANCELLED", "FAILED"]
+    },
+    "INPUT_REQUIRED": {
+      "type": "array",
+      "items": { "type": "string" },
+      "const": ["RUNNING", "CANCELLED", "FAILED"]
+    },
+    "CHECKPOINTED": {
+      "type": "array",
+      "items": { "type": "string" },
+      "const": ["RUNNING", "CANCEL_REQUESTED", "COMPLETED"]
+    },
+    "CANCEL_REQUESTED": {
+      "type": "array",
+      "items": { "type": "string" },
+      "const": ["CANCELLED", "COMPLETED", "FAILED"]
+    },
+    "BUDGET_EXCEEDED": {
+      "type": "array",
+      "items": { "type": "string" },
+      "const": ["RUNNING", "CANCELLED", "FAILED"]
+    },
+    "COMPLETED": {
+      "type": "array",
+      "items": { "type": "string" },
+      "const": []
+    },
+    "CANCELLED": {
+      "type": "array",
+      "items": { "type": "string" },
+      "const": []
+    },
+    "FAILED": {
+      "type": "array",
+      "items": { "type": "string" },
+      "const": ["PENDING", "RUNNING"]
+    }
+  }
+}

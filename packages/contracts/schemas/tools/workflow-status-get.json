@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/tools/workflow-status-get.json",
+  "title": "workflow_status_get",
+  "description": "Read state, progress, pending input/approval, cost, and partial artifacts. Risk tier R0. Per architecture section 6.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "run_id"],
+  "properties": {
+    "workspace_id": { "type": "string", "minLength": 10 },
+    "run_id": { "type": "string", "minLength": 10 }
+  }
+}

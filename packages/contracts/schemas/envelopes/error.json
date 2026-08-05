@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/envelopes/error.json",
+  "title": "UniversalErrorContract",
+  "description": "Universal failure contract for all error responses. Per architecture section 14.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["error_code", "message", "retryable", "safe_state", "request_id"],
+  "properties": {
+    "error_code": {
+      "type": "string",
+      "enum": [
+        "CONFLICT",
+        "POLICY_BLOCKED",
+        "RETRYABLE_UPSTREAM",
+        "AUTHENTICATION_REQUIRED",
+        "AUTHORIZATION_DENIED",
+        "TENANT_MISMATCH",
+        "NOT_FOUND",
+        "VALIDATION_ERROR",
+        "RATE_LIMITED",
+        "BUDGET_EXCEEDED",
+        "IDEMPOTENCY_CONFLICT",
+        "REVISION_MISMATCH",
+        "APPROVAL_REQUIRED",
+        "APPROVAL_EXPIRED",
+        "APPROVAL_REJECTED",
+        "PROTOCOL_ERROR",
+        "UNSUPPORTED_VERSION",
+        "INTERNAL_ERROR",
+        "UPSTREAM_UNAVAILABLE"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "description": "Human-readable, non-sensitive explanation."
+    },
+    "retryable": {
+      "type": "boolean",
+      "description": "Whether the client may retry the same request."
+    },
+    "safe_state": {
+      "type": "string",
+      "description": "What state the system is in after the failure (e.g. 'No write performed')."
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^req_[a-zA-Z0-9]{16,}$"
+    },
+    "run_id": {
+      "type": ["string", "null"],
+      "pattern": "^run_[a-zA-Z0-9]{16,}$"
+    },
+    "required_action": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["reauthorize", "approve", "retry", "open_granveo", "none"]
+        },
+        "url": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "minimum_scope": {
+          "type": ["string", "null"]
+        }
+      }
+    }
+  }
+}

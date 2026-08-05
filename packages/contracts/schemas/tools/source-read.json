@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/tools/source-read.json",
+  "title": "source_read",
+  "description": "Read a source version, page/offset range, extraction warnings, and citations. Risk tier R0. Per architecture section 6.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "source_version_id"],
+  "properties": {
+    "workspace_id": { "type": "string", "minLength": 10 },
+    "source_version_id": { "type": "string", "minLength": 10 },
+    "page": { "type": ["integer", "null"], "minimum": 1 },
+    "start_offset": { "type": ["integer", "null"], "minimum": 0 },
+    "end_offset": { "type": ["integer", "null"], "minimum": 0 },
+    "max_chars": { "type": "integer", "minimum": 100, "maximum": 50000, "default": 10000 }
+  }
+}

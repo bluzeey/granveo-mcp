@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/entities/relation.json",
+  "title": "Relation",
+  "description": "Typed edge between two entity nodes. Agent-created relations start proposed unless policy allows automatic acceptance. Per architecture section 7.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "workspace_id", "from_node_id", "to_node_id", "type", "status", "revision"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^rel_[a-zA-Z0-9]{16,}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_[a-zA-Z0-9]{16,}$"
+    },
+    "from_node_id": {
+      "type": "string",
+      "pattern": "^ent_[a-zA-Z0-9]{16,}$"
+    },
+    "to_node_id": {
+      "type": "string",
+      "pattern": "^ent_[a-zA-Z0-9]{16,}$"
+    },
+    "type": {
+      "type": "string",
+      "description": "Relation type (e.g. 'works_for', 'located_in', 'subsidiary_of', 'cites', 'related_to').",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["extraction", "agent", "user", "import"]
+        },
+        "claim_id": {
+          "type": ["string", "null"],
+          "pattern": "^cl_[a-zA-Z0-9]{16,}$"
+        },
+        "evidence_id": {
+          "type": ["string", "null"],
+          "pattern": "^ev_[a-zA-Z0-9]{16,}$"
+        },
+        "workflow_run_id": {
+          "type": ["string", "null"],
+          "pattern": "^run_[a-zA-Z0-9]{16,}$"
+        }
+      }
+    },
+    "confidence": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["proposed", "accepted", "rejected", "superseded", "tombstoned"]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "granveo-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Granveo MCP - Knowledge and workflow layer for AI assistants",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.4.1",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "typecheck": "pnpm -r run typecheck",
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "schema:generate": "pnpm --filter @granveo/contracts run generate",
+    "schema:check": "pnpm --filter @granveo/contracts run check"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "typescript": "^5.7.0"
+  }
+}

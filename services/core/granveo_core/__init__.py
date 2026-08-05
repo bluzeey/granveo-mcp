@@ -1,0 +1,1 @@
+"""Granveo Core Django project."""

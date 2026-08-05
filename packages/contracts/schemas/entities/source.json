@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/entities/source.json",
+  "title": "Source",
+  "description": "Source entity. Source identity is separate from mutable content versions. Per architecture section 7.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "workspace_id", "type", "canonical_uri", "revision", "status"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^src_[a-zA-Z0-9]{16,}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_[a-zA-Z0-9]{16,}$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "url",
+        "file",
+        "api",
+        "manual",
+        "web_page",
+        "pdf",
+        "book",
+        "journal",
+        "report",
+        "dataset"
+      ]
+    },
+    "canonical_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "title": {
+      "type": ["string", "null"]
+    },
+    "owner": {
+      "type": ["string", "null"]
+    },
+    "rights_status": {
+      "type": "string",
+      "enum": ["open", "restricted", "paywalled", "unknown", "user_provided"]
+    },
+    "acquisition_method": {
+      "type": ["string", "null"]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "superseded", "deleted", "tombstoned"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

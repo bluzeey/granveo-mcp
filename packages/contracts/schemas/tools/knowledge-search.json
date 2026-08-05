@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/tools/knowledge-search.json",
+  "title": "knowledge_search",
+  "description": "Hybrid search with filters, score components, evidence snippets, and resource links. Risk tier R1. Per architecture section 6.1 and Appendix A.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "query"],
+  "properties": {
+    "workspace_id": {
+      "type": "string",
+      "minLength": 10
+    },
+    "query": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "filters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_types": {
+          "type": "array",
+          "items": { "type": "string" },
+          "maxItems": 10
+        },
+        "entity_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "maxItems": 50
+        },
+        "date_from": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "date_to": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "include_external_search": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 12
+    },
+    "cursor": {
+      "type": ["string", "null"]
+    }
+  }
+}

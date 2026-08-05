@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/tools/graph-view-open.json",
+  "title": "graph_view_open",
+  "description": "Render a bounded graph using prepared IDs/view_id. Risk tier R0, UI/read. Per architecture section 6.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "view_id"],
+  "properties": {
+    "workspace_id": { "type": "string", "minLength": 10 },
+    "view_id": { "type": "string", "minLength": 10 },
+    "seed_node_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 20
+    },
+    "max_depth": { "type": "integer", "minimum": 1, "maximum": 3, "default": 1 }
+  }
+}

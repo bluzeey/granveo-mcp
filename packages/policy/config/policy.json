@@ -1,0 +1,199 @@
+{
+  "risk_tiers": {
+    "R0": {
+      "name": "R0",
+      "description": "Read workspace, node, source, workflow status.",
+      "examples": ["Read workspace, node, source, workflow status"],
+      "required_controls": ["authentication", "object_acl", "output_minimization", "audit_sampling"]
+    },
+    "R1": {
+      "name": "R1",
+      "description": "Search external-safe metadata, compute contradictions, create previews.",
+      "examples": ["Search external-safe metadata", "Compute contradictions", "Create previews"],
+      "required_controls": ["budgets", "taint_labels", "no_persistent_write", "audit"]
+    },
+    "R2": {
+      "name": "R2",
+      "description": "Create notes, ingest source, apply small reversible patch.",
+      "examples": ["Create notes", "Ingest source", "Apply small reversible patch"],
+      "required_controls": ["idempotency", "revision_precondition", "confirmation_approval"]
+    },
+    "R3": {
+      "name": "R3",
+      "description": "Bulk merge/delete, share/export sensitive data, major graph rewrite.",
+      "examples": ["Bulk merge/delete", "Share/export sensitive data", "Major graph rewrite"],
+      "required_controls": [
+        "exact_diff",
+        "step_up_scope",
+        "explicit_granveo_approval",
+        "stronger_audit",
+        "optional_second_approver"
+      ]
+    },
+    "R4": {
+      "name": "R4",
+      "description": "External egress with private data, irreversible/destructive action, code execution.",
+      "examples": [
+        "External egress with private data",
+        "Irreversible/destructive action",
+        "Code execution"
+      ],
+      "required_controls": [
+        "blocked_by_default",
+        "allowlisted_workflow_only",
+        "explicit_destination",
+        "sandbox",
+        "admin_policy",
+        "human_approval"
+      ]
+    }
+  },
+  "tool_risk_map": {
+    "workspace_list": "R0",
+    "knowledge_search": "R1",
+    "node_get": "R0",
+    "graph_neighborhood_get": "R0",
+    "source_read": "R0",
+    "claim_evidence_get": "R0",
+    "contradictions_find": "R1",
+    "conversation_capture_preview": "R1",
+    "graph_patch_preview": "R1",
+    "graph_patch_apply": "R2",
+    "source_ingest_url": "R2",
+    "source_ingest_status_get": "R0",
+    "workflow_start": "R2",
+    "workflow_status_get": "R0",
+    "workflow_cancel": "R2",
+    "approval_submit": "R2",
+    "graph_view_open": "R0",
+    "source_reader_open": "R0",
+    "workflow_view_open": "R0",
+    "synthesis_board_open": "R0"
+  },
+  "tool_scopes": {
+    "workspace_list": ["granveo:workspace:list"],
+    "knowledge_search": ["granveo:knowledge:read"],
+    "node_get": ["granveo:knowledge:read"],
+    "graph_neighborhood_get": ["granveo:knowledge:read"],
+    "source_read": ["granveo:knowledge:read"],
+    "claim_evidence_get": ["granveo:knowledge:read"],
+    "contradictions_find": ["granveo:knowledge:read"],
+    "conversation_capture_preview": ["granveo:knowledge:read"],
+    "graph_patch_preview": ["granveo:knowledge:read"],
+    "graph_patch_apply": ["granveo:graph:write"],
+    "source_ingest_url": ["granveo:sources:ingest"],
+    "source_ingest_status_get": ["granveo:knowledge:read"],
+    "workflow_start": ["granveo:workflows:run"],
+    "workflow_status_get": ["granveo:knowledge:read"],
+    "workflow_cancel": ["granveo:workflows:run"],
+    "approval_submit": ["granveo:workflows:approve"],
+    "graph_view_open": ["granveo:knowledge:read"],
+    "source_reader_open": ["granveo:knowledge:read"],
+    "workflow_view_open": ["granveo:knowledge:read"],
+    "synthesis_board_open": ["granveo:knowledge:read"]
+  },
+  "write_tools": [
+    "graph_patch_apply",
+    "source_ingest_url",
+    "workflow_start",
+    "workflow_cancel",
+    "approval_submit"
+  ],
+  "ui_tools": [
+    "graph_view_open",
+    "source_reader_open",
+    "workflow_view_open",
+    "synthesis_board_open"
+  ],
+  "egress_policy": {
+    "allowed_schemes": ["https"],
+    "loopback_http_allowed_in_dev": true,
+    "blocked_schemes": ["javascript", "data", "file", "ftp"],
+    "blocked_cidrs": [
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "192.168.0.0/16",
+      "127.0.0.0/8",
+      "169.254.0.0/16",
+      "::1/128",
+      "fc00::/7",
+      "fe80::/10"
+    ],
+    "max_redirects": 5,
+    "max_response_size_bytes": 104857600,
+    "max_response_time_seconds": 30,
+    "dns_pinning": true
+  },
+  "composition_rules": [
+    {
+      "name": "block_private_read_with_egress",
+      "description": "No untrusted-content-triggered egress with private data. Per case S03.",
+      "blocked_when": {
+        "read_tool_tier": ["R0", "R1"],
+        "data_classification": ["private", "confidential"],
+        "egress_tool": true
+      }
+    }
+  ],
+  "approval_requirements": {
+    "R0": {
+      "requires_approval": false,
+      "requires_idempotency_key": false,
+      "requires_if_match_revision": false
+    },
+    "R1": {
+      "requires_approval": false,
+      "requires_idempotency_key": true,
+      "requires_if_match_revision": false
+    },
+    "R2": {
+      "requires_approval": true,
+      "requires_idempotency_key": true,
+      "requires_if_match_revision": true
+    },
+    "R3": {
+      "requires_approval": true,
+      "requires_idempotency_key": true,
+      "requires_if_match_revision": true,
+      "requires_step_up_scope": true,
+      "requires_explicit_granveo_approval": true
+    },
+    "R4": {
+      "requires_approval": true,
+      "requires_idempotency_key": true,
+      "requires_if_match_revision": true,
+      "requires_step_up_scope": true,
+      "requires_admin_approval": true,
+      "blocked_by_default": true
+    }
+  },
+  "default_budgets": {
+    "read_only_research": {
+      "max_wall_time_seconds": 300,
+      "max_model_tokens": 50000,
+      "max_tool_calls": 30,
+      "max_external_requests": 10,
+      "max_sources": 20,
+      "max_cost": 5.0,
+      "currency": "USD"
+    },
+    "standard_write": {
+      "max_wall_time_seconds": 600,
+      "max_model_tokens": 100000,
+      "max_tool_calls": 50,
+      "max_external_requests": 20,
+      "max_sources": 50,
+      "max_cost": 10.0,
+      "currency": "USD"
+    },
+    "enterprise_regulated": {
+      "max_wall_time_seconds": 1800,
+      "max_model_tokens": 500000,
+      "max_tool_calls": 200,
+      "max_external_requests": 100,
+      "max_sources": 200,
+      "max_cost": 50.0,
+      "currency": "USD"
+    }
+  }
+}

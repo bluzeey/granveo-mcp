@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/entities/source-version.json",
+  "title": "SourceVersion",
+  "description": "Immutable snapshot of source content. Original bytes are immutable; later fetches create new versions. Per architecture section 7.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "workspace_id",
+    "source_id",
+    "content_hash",
+    "retrieved_at",
+    "object_key",
+    "extractor_version",
+    "revision"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^sv_[a-zA-Z0-9]{16,}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_[a-zA-Z0-9]{16,}$"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^src_[a-zA-Z0-9]{16,}$"
+    },
+    "content_hash": {
+      "type": "string",
+      "description": "SHA-256 hash of the original bytes.",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "normalized_text_fingerprint": {
+      "type": ["string", "null"],
+      "description": "Hash of normalized text for similarity/dedup. Similarity only proposes a merge."
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_from": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "valid_to": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "object_key": {
+      "type": "string",
+      "description": "S3-compatible object storage key for immutable bytes."
+    },
+    "object_size": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "mime_type": {
+      "type": ["string", "null"]
+    },
+    "extractor_version": {
+      "type": "string",
+      "description": "Version of the extraction pipeline that processed this version."
+    },
+    "extraction_warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

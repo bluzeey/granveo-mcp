@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/entities/workflow-run.json",
+  "title": "WorkflowRun",
+  "description": "Durable workflow run. Run history is append-only; current state derives from valid transitions. Per architecture section 7.1 and 9.2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "workspace_id",
+    "actor_id",
+    "client_id",
+    "workflow_definition",
+    "workflow_definition_version",
+    "state",
+    "budget",
+    "revision"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^run_[a-zA-Z0-9]{16,}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_[a-zA-Z0-9]{16,}$"
+    },
+    "actor_id": {
+      "type": "string",
+      "description": "Granveo principal ID of the initiating user."
+    },
+    "client_id": {
+      "type": "string",
+      "description": "Host/client identity (e.g. 'chatgpt', 'claude', 'headless')."
+    },
+    "workflow_definition": {
+      "type": "string",
+      "description": "Name of the workflow definition (e.g. 'conversation_to_graph', 'research_synthesis')."
+    },
+    "workflow_definition_version": {
+      "type": "string",
+      "description": "Pinned version of the workflow definition."
+    },
+    "input_snapshot": {
+      "type": "object",
+      "description": "Frozen input for reproducibility."
+    },
+    "source_version_ids": {
+      "type": "array",
+      "description": "Source versions at run start to detect later changes.",
+      "items": { "type": "string", "pattern": "^sv_[a-zA-Z0-9]{16,}$" }
+    },
+    "policy_profile": {
+      "type": "string",
+      "enum": ["read_only_research", "standard_write", "enterprise_regulated"]
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "RUNNING",
+        "APPROVAL_REQUIRED",
+        "INPUT_REQUIRED",
+        "CHECKPOINTED",
+        "COMPLETED",
+        "CANCEL_REQUESTED",
+        "CANCELLED",
+        "BUDGET_EXCEEDED",
+        "FAILED"
+      ]
+    },
+    "budget": {
+      "$ref": "https://granveo.com/schemas/workflows/budget.json"
+    },
+    "idempotency_key": {
+      "type": ["string", "null"]
+    },
+    "checkpoint": {
+      "type": ["object", "null"],
+      "description": "Task handle / checkpoint for disconnect, polling, and resumption."
+    },
+    "prompt_version": {
+      "type": ["string", "null"]
+    },
+    "model_version": {
+      "type": ["string", "null"]
+    },
+    "tool_versions": {
+      "type": ["object", "null"]
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "resource_uri"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "evidence_pack",
+              "proposed_patch",
+              "draft",
+              "error_report",
+              "plan",
+              "final_output"
+            ]
+          },
+          "resource_uri": { "type": "string", "format": "uri" },
+          "created_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "partial_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "resource_uri"],
+        "properties": {
+          "type": { "type": "string" },
+          "resource_uri": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "error": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "retryable": { "type": "boolean" }
+      }
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

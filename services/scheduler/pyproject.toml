@@ -1,0 +1,22 @@
+[project]
+name = "granveo-scheduler"
+version = "0.1.0"
+description = "Granveo scheduler for workflow dispatch and scheduled monitoring"
+requires-python = ">=3.12"
+dependencies = [
+    "granveo-contracts",
+    "granveo-observability",
+    "celery>=5.4",
+    "redis>=5.2",
+]
+
+[tool.uv.sources]
+granveo-contracts = { workspace = true }
+granveo-observability = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/granveo_scheduler"]

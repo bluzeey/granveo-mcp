@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/entities/audit-event.json",
+  "title": "AuditEvent",
+  "description": "Security-relevant audit event. All writes and policy decisions are reconstructable. Per architecture section 7.1 and 13.3.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "workspace_id", "actor_id", "tool", "object", "decision", "request_id"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^aud_[a-zA-Z0-9]{16,}$"
+    },
+    "workspace_id": {
+      "type": ["string", "null"],
+      "pattern": "^ws_[a-zA-Z0-9]{16,}$"
+    },
+    "actor_id": {
+      "type": "string",
+      "description": "Pseudonymous actor ID."
+    },
+    "client_id": {
+      "type": ["string", "null"]
+    },
+    "tool": {
+      "type": "string",
+      "description": "Tool name or 'system' for internal events."
+    },
+    "object": {
+      "type": ["string", "null"],
+      "description": "Object reference (e.g. 'ws_.../nodes/ent_...')."
+    },
+    "object_type": {
+      "type": ["string", "null"]
+    },
+    "object_id": {
+      "type": ["string", "null"]
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["allowed", "denied", "denied_policy", "denied_scope", "denied_membership", "error"]
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^req_[a-zA-Z0-9]{16,}$"
+    },
+    "trace_id": {
+      "type": ["string", "null"]
+    },
+    "diff_hash": {
+      "type": ["string", "null"],
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "resulting_revision": {
+      "type": ["integer", "null"]
+    },
+    "details": {
+      "type": ["object", "null"],
+      "description": "Additional non-sensitive structured details."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

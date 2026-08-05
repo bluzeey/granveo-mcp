@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/entities/evidence.json",
+  "title": "Evidence",
+  "description": "Evidence linking a claim to a specific chunk/span in a source version. Citation never floats free of source version. Per architecture section 7.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "workspace_id", "claim_id", "chunk_id", "stance", "revision"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ev_[a-zA-Z0-9]{16,}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_[a-zA-Z0-9]{16,}$"
+    },
+    "claim_id": {
+      "type": "string",
+      "pattern": "^cl_[a-zA-Z0-9]{16,}$"
+    },
+    "chunk_id": {
+      "type": "string",
+      "pattern": "^chk_[a-zA-Z0-9]{16,}$"
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start_offset": { "type": "integer", "minimum": 0 },
+        "end_offset": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "quotation_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "quotation_text": {
+      "type": ["string", "null"],
+      "description": "Optional cached quotation for display. Source version is authoritative."
+    },
+    "stance": {
+      "type": "string",
+      "enum": ["supports", "contradicts", "qualifies", "supersedes"]
+    },
+    "extractor": {
+      "type": "string",
+      "description": "Extractor name and version that produced this evidence link."
+    },
+    "confidence": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "broken", "superseded"]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

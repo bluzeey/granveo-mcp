@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/tools/graph-neighborhood-get.json",
+  "title": "graph_neighborhood_get",
+  "description": "Return a bounded, paginated subgraph around seed nodes. Risk tier R0. Per architecture section 6.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "seed_node_ids"],
+  "properties": {
+    "workspace_id": { "type": "string", "minLength": 10 },
+    "seed_node_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "max_depth": { "type": "integer", "minimum": 1, "maximum": 3, "default": 1 },
+    "max_nodes": { "type": "integer", "minimum": 1, "maximum": 300, "default": 50 },
+    "relation_types": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 20
+    },
+    "status_filter": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["proposed", "accepted", "rejected", "superseded", "tombstoned"]
+      }
+    },
+    "cursor": { "type": ["string", "null"] }
+  }
+}

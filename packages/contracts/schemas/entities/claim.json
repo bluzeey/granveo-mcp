@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/entities/claim.json",
+  "title": "Claim",
+  "description": "A normalized proposition extracted from or asserted against evidence. A verified claim has at least one valid evidence link. Per architecture section 7.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "workspace_id", "normalized_proposition", "status", "revision"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^cl_[a-zA-Z0-9]{16,}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_[a-zA-Z0-9]{16,}$"
+    },
+    "normalized_proposition": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 5000
+    },
+    "entity_ids": {
+      "type": "array",
+      "description": "Entities referenced by this claim.",
+      "items": { "type": "string", "pattern": "^ent_[a-zA-Z0-9]{16,}$" }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "user_assertion",
+        "agent_hypothesis",
+        "disputed",
+        "superseded",
+        "rejected"
+      ]
+    },
+    "temporal_scope": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "valid_from": { "type": ["string", "null"], "format": "date-time" },
+        "valid_to": { "type": ["string", "null"], "format": "date-time" },
+        "as_of": { "type": ["string", "null"], "format": "date" }
+      }
+    },
+    "extraction_confidence": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "evidence_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Count of linked evidence items."
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

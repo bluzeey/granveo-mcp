@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated artifacts
+packages/contracts/ts/
+packages/contracts/py/
+*.generated.ts
+*.generated.py
+
+# Test/coverage
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
+test-results/
+
+# Docker
+infra/data/
+
+# Keycloak
+infra/keycloak/data/
+
+# Minio
+infra/minio/

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/tools/claim-evidence-get.json",
+  "title": "claim_evidence_get",
+  "description": "Return supporting, contradicting, and qualifying evidence for claims. Risk tier R0. Per architecture section 6.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "claim_ids"],
+  "properties": {
+    "workspace_id": { "type": "string", "minLength": 10 },
+    "claim_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "maxItems": 50
+    },
+    "stance_filter": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["supports", "contradicts", "qualifies", "supersedes"] }
+    }
+  }
+}

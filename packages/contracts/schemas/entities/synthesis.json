@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/entities/synthesis.json",
+  "title": "Synthesis",
+  "description": "Rendered synthesis with structured claim/evidence references. Rendered text is derived from structured claim/evidence references. Per architecture section 7.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "workspace_id", "sections", "version", "revision"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^syn_[a-zA-Z0-9]{16,}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_[a-zA-Z0-9]{16,}$"
+    },
+    "title": {
+      "type": ["string", "null"],
+      "maxLength": 500
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["heading", "content", "claim_ids"],
+        "properties": {
+          "heading": { "type": "string", "maxLength": 300 },
+          "content": {
+            "type": "string",
+            "description": "Markdown-rendered text derived from claim references."
+          },
+          "claim_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^cl_[a-zA-Z0-9]{16,}$" }
+          },
+          "citation_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^ev_[a-zA-Z0-9]{16,}$" }
+          }
+        }
+      }
+    },
+    "claim_ids": {
+      "type": "array",
+      "description": "All claim IDs referenced across sections.",
+      "items": { "type": "string", "pattern": "^cl_[a-zA-Z0-9]{16,}$" }
+    },
+    "citation_ids": {
+      "type": "array",
+      "description": "All evidence/citation IDs referenced across sections.",
+      "items": { "type": "string", "pattern": "^ev_[a-zA-Z0-9]{16,}$" }
+    },
+    "unresolved_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "description"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["contradiction", "missing_evidence", "low_confidence", "broken_citation"]
+          },
+          "description": { "type": "string" },
+          "claim_ids": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^cl_[a-zA-Z0-9]{16,}$" }
+          }
+        }
+      }
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Synthesis version for tracking revisions to the rendered output."
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

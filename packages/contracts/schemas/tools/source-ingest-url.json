@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/tools/source-ingest-url.json",
+  "title": "source_ingest_url",
+  "description": "Create an ingestion run after SSRF and rights policy checks. Risk tier R2. Per architecture section 6.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "url", "idempotency_key"],
+  "properties": {
+    "workspace_id": { "type": "string", "minLength": 10 },
+    "url": { "type": "string", "format": "uri" },
+    "title": { "type": ["string", "null"], "maxLength": 500 },
+    "rights_status": {
+      "type": "string",
+      "enum": ["open", "restricted", "paywalled", "unknown", "user_provided"],
+      "default": "unknown"
+    },
+    "idempotency_key": { "type": "string", "minLength": 1 }
+  }
+}

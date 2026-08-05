@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/entities/entity-node.json",
+  "title": "EntityNode",
+  "description": "Entity node in the knowledge graph. Merges are reversible proposals and retain redirect lineage. Per architecture section 7.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "workspace_id", "canonical_name", "type", "status", "revision"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ent_[a-zA-Z0-9]{16,}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_[a-zA-Z0-9]{16,}$"
+    },
+    "canonical_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "person",
+        "organization",
+        "location",
+        "concept",
+        "event",
+        "document",
+        "policy",
+        "product",
+        "metric",
+        "other"
+      ]
+    },
+    "aliases": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 100
+    },
+    "external_ids": {
+      "type": "array",
+      "description": "Stable external identifiers (e.g. ORCID, ROR, LEI).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["namespace", "value"],
+        "properties": {
+          "namespace": { "type": "string" },
+          "value": { "type": "string" }
+        }
+      }
+    },
+    "description": {
+      "type": ["string", "null"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "proposed", "merged", "redirected", "tombstoned"]
+    },
+    "redirect_to": {
+      "type": ["string", "null"],
+      "pattern": "^ent_[a-zA-Z0-9]{16,}$",
+      "description": "If merged/redirected, the target entity ID."
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

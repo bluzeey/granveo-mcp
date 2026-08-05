@@ -1,0 +1,24 @@
+{
+  "name": "@granveo/mcp-edge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@granveo/contracts": "workspace:*",
+    "@granveo/policy": "workspace:*",
+    "jose": "^6.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10",
+    "tsx": "^4.19",
+    "vitest": "^2.1"
+  }
+}

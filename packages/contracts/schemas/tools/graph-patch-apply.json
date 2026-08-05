@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/tools/graph-patch-apply.json",
+  "title": "graph_patch_apply",
+  "description": "Apply the exact approved diff atomically. Risk tier R2-R3. Per architecture section 6.1 and Appendix A.3.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "workspace_id",
+    "preview_id",
+    "diff_hash",
+    "if_match_workspace_revision",
+    "idempotency_key"
+  ],
+  "properties": {
+    "workspace_id": { "type": "string", "minLength": 10 },
+    "preview_id": { "type": "string", "minLength": 10 },
+    "diff_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "if_match_workspace_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "idempotency_key": { "type": "string", "minLength": 1 },
+    "approval_token": {
+      "type": ["string", "null"],
+      "description": "Opaque one-time token if required by risk tier."
+    }
+  }
+}

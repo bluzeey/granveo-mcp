@@ -1,0 +1,200 @@
+{
+  "realm": "granveo",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "editUsernameAllowed": false,
+  "scopes": [
+    {
+      "name": "granveo:workspace:list",
+      "description": "List authorized workspaces and minimal metadata"
+    },
+    {
+      "name": "granveo:knowledge:read",
+      "description": "Search and read nodes, sources, claims, evidence, and workflows"
+    },
+    {
+      "name": "granveo:graph:write",
+      "description": "Create notes and apply approved non-destructive graph patches"
+    },
+    {
+      "name": "granveo:sources:ingest",
+      "description": "Create and manage source ingestion jobs"
+    },
+    {
+      "name": "granveo:workflows:run",
+      "description": "Start allowlisted workflows within assigned budgets"
+    },
+    {
+      "name": "granveo:workflows:approve",
+      "description": "Approve/reject workflow steps and high-impact diffs"
+    },
+    {
+      "name": "granveo:share:external",
+      "description": "Explicit external sharing/egress; never in baseline scope"
+    },
+    {
+      "name": "granveo:admin",
+      "description": "Workspace policy and membership administration; not exposed to ordinary assistant flows"
+    }
+  ],
+  "clientScopes": [
+    {
+      "name": "granveo:workspace:list",
+      "description": "List authorized workspaces and minimal metadata",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true"
+      }
+    },
+    {
+      "name": "granveo:knowledge:read",
+      "description": "Search and read nodes, sources, claims, evidence, and workflows",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true"
+      }
+    },
+    {
+      "name": "granveo:graph:write",
+      "description": "Create notes and apply approved non-destructive graph patches",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true"
+      }
+    },
+    {
+      "name": "granveo:sources:ingest",
+      "description": "Create and manage source ingestion jobs",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true"
+      }
+    },
+    {
+      "name": "granveo:workflows:run",
+      "description": "Start allowlisted workflows within assigned budgets",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true"
+      }
+    },
+    {
+      "name": "granveo:workflows:approve",
+      "description": "Approve/reject workflow steps and high-impact diffs",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true"
+      }
+    },
+    {
+      "name": "granveo:share:external",
+      "description": "Explicit external sharing/egress; never in baseline scope",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true"
+      }
+    },
+    {
+      "name": "granveo:admin",
+      "description": "Workspace policy and membership administration",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true"
+      }
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "granveo-mcp",
+      "name": "Granveo MCP Server",
+      "description": "Granveo MCP OAuth 2.1 client with PKCE S256",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "authorizationServicesEnabled": false,
+      "implicitFlowEnabled": false,
+      "frontchannelLogout": true,
+      "attributes": {
+        "oauth2.device.authorization.grant.enabled": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "use.refresh.tokens": "true",
+        "tls.client.certificate.bound.access.tokens": "false",
+        "realm.access.token.lifespan": "3600",
+        "grant.types": "[\"authorization_code\"]",
+        "response.types": "[\"code\"]",
+        "code_challenge.method": "S256",
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": ["granveo:workspace:list", "granveo:knowledge:read"],
+      "optionalClientScopes": [
+        "granveo:graph:write",
+        "granveo:sources:ingest",
+        "granveo:workflows:run",
+        "granveo:workflows:approve",
+        "granveo:share:external",
+        "granveo:admin"
+      ],
+      "redirectUris": [
+        "http://localhost:3000/callback",
+        "http://localhost:5173/callback",
+        "http://localhost:8000/callback"
+      ],
+      "webOrigins": ["http://localhost:3000", "http://localhost:5173", "http://localhost:8000"]
+    }
+  ],
+  "users": [
+    {
+      "username": "dev-user",
+      "enabled": true,
+      "email": "dev@granveo.local",
+      "emailVerified": true,
+      "firstName": "Dev",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev-password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["default-roles-granveo"],
+      "clientRoles": {
+        "granveo-mcp": []
+      }
+    },
+    {
+      "username": "test-admin",
+      "enabled": true,
+      "email": "admin@granveo.local",
+      "emailVerified": true,
+      "firstName": "Test",
+      "lastName": "Admin",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin-password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["default-roles-granveo"],
+      "clientRoles": {
+        "granveo-mcp": []
+      }
+    }
+  ]
+}

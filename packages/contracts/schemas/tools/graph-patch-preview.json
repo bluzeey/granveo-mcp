@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/tools/graph-patch-preview.json",
+  "title": "graph_patch_preview",
+  "description": "Validate/dedupe a proposed patch and return exact diff and risk. Risk tier R1. Per architecture section 6.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workspace_id", "proposal", "idempotency_key"],
+  "properties": {
+    "workspace_id": { "type": "string", "minLength": 10 },
+    "proposal": {
+      "type": "object",
+      "description": "Graph proposal from conversation_capture_preview or manual construction."
+    },
+    "if_match_workspace_revision": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Required to detect concurrent modifications."
+    },
+    "idempotency_key": { "type": "string", "minLength": 1 }
+  }
+}

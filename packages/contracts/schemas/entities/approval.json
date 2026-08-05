@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/entities/approval.json",
+  "title": "Approval",
+  "description": "Approval for an exact reviewed effect. Approval applies only to the exact reviewed diff. Per architecture section 7.1 and 9.2.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "workspace_id", "actor_id", "scope", "diff_hash", "decision", "revision"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^apv_[a-zA-Z0-9]{16,}$"
+    },
+    "workspace_id": {
+      "type": "string",
+      "pattern": "^ws_[a-zA-Z0-9]{16,}$"
+    },
+    "actor_id": {
+      "type": "string",
+      "description": "User who approved or rejected."
+    },
+    "client_id": {
+      "type": ["string", "null"]
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["graph_patch", "source_ingest", "workflow_step", "egress", "export"]
+    },
+    "diff_hash": {
+      "type": "string",
+      "description": "SHA-256 hash of the exact diff/effect being approved.",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "workflow_run_id": {
+      "type": ["string", "null"],
+      "pattern": "^run_[a-zA-Z0-9]{16,}$"
+    },
+    "approval_token": {
+      "type": ["string", "null"],
+      "description": "Opaque one-time token for submitting the approval."
+    },
+    "expires_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["pending", "approved", "rejected", "expired", "consumed"]
+    },
+    "decided_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "reason": {
+      "type": ["string", "null"]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

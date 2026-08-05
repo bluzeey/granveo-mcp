@@ -1,0 +1,18 @@
+[project]
+name = "granveo-provenance"
+version = "0.1.0"
+description = "Source/claim/evidence helpers, citation builder, entity resolution"
+requires-python = ">=3.12"
+dependencies = [
+    "granveo-contracts",
+]
+
+[tool.uv.sources]
+granveo-contracts = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/granveo_provenance"]

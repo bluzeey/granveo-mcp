@@ -1,0 +1,12 @@
+line-length = 100
+target-version = "py312"
+extend-exclude = ["services/core/granveo_core/migrations"]
+
+[lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM"]
+
+[lint.isort]
+known-first-party = ["granveo"]
+
+[format]
+exclude = ["**/_schema_manifest.py"]

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/entities/workspace.json",
+  "title": "Workspace",
+  "description": "Organization/Workspace entity. Every domain object belongs to exactly one workspace/tenant boundary. Per architecture section 7.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "revision", "lifecycle_status"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ws_[a-zA-Z0-9]{16,}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "policy": {
+      "type": "object",
+      "description": "Workspace-level policy profile.",
+      "properties": {
+        "read_only_research": { "type": "boolean", "default": false },
+        "allow_external_search": { "type": "boolean", "default": false },
+        "allow_external_egress": { "type": "boolean", "default": false },
+        "require_approval_for_writes": { "type": "boolean", "default": true }
+      }
+    },
+    "residency": {
+      "type": ["string", "null"],
+      "description": "Data residency requirement (e.g. 'EU', 'US', null for no constraint)."
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "lifecycle_status": {
+      "type": "string",
+      "enum": ["active", "suspended", "archived", "deleted"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

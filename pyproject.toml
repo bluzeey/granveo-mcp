@@ -1,0 +1,25 @@
+[project]
+name = "granveo-workspace"
+version = "0.1.0"
+description = "Granveo MCP workspace root"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv.workspace]
+members = [
+    "services/core",
+    "services/workers",
+    "services/scheduler",
+    "packages/contracts",
+    "packages/policy",
+    "packages/provenance",
+    "packages/observability",
+]
+
+[dependency-groups]
+dev = [
+    "factory-boy>=3.3.3",
+    "pytest>=9.1.1",
+    "pytest-django>=4.12.0",
+    "ruff>=0.16.0",
+]

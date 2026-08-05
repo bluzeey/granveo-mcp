@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://granveo.com/schemas/workflows/budget.json",
+  "title": "Budget",
+  "description": "Resource budget for a workflow run. Per architecture section 9.2.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "max_wall_time_seconds": { "type": ["integer", "null"], "minimum": 1 },
+    "max_model_tokens": { "type": ["integer", "null"], "minimum": 1 },
+    "max_tool_calls": { "type": ["integer", "null"], "minimum": 1 },
+    "max_external_requests": { "type": ["integer", "null"], "minimum": 1 },
+    "max_sources": { "type": ["integer", "null"], "minimum": 1 },
+    "max_storage_bytes": { "type": ["integer", "null"], "minimum": 1 },
+    "max_cost": { "type": ["number", "null"], "minimum": 0 },
+    "currency": { "type": ["string", "null"], "default": "USD" },
+    "tool_calls": { "type": "integer", "minimum": 0, "default": 0 },
+    "observed_cost": { "type": "number", "minimum": 0, "default": 0 }
+  }
+}
